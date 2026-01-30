@@ -18,8 +18,7 @@ public partial class Player : Area2D
     screenSize = GetViewportRect().Size;
     _playerSprite = GetNode<AnimatedSprite2D>("PlayerSprite");
     _playerSize = GetNode<CollisionShape2D>("PlayerCollision").Shape.GetRect().Size * new Vector2(2, 2);
-    // Hide();
-    Start(Vector2.Zero);
+    Hide();
   }
 
   public override void _Process(double delta)
