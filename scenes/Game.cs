@@ -29,6 +29,8 @@ public partial class Game : Node
     var hud = GetNode<HUD>("HUD");
     hud.UpdateScore(_score);
     hud.ShowMessage("Get Ready!");
+
+    GetTree().CallGroup("mobs", Node.MethodName.QueueFree);
   }
 
   private void _OnStartTimerTimeout()

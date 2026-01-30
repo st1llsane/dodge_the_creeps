@@ -48,7 +48,7 @@ animations = [{
 radius = 11.199629
 height = 24.959173
 
-[node name="Mob" type="RigidBody2D" unique_id=1308010740]
+[node name="Mob" type="RigidBody2D" unique_id=1308010740 groups=["mobs"]]
 collision_mask = 0
 gravity_scale = 0.0
 script = ExtResource("1_ebxvl")

@@ -3,8 +3,7 @@ using Godot;
 public partial class HUD : CanvasLayer
 {
   [Signal]
-  private delegate void StartGanemEventHandler();
-
+  private delegate void StartGameEventHandler();
 
   async public void ShowGameOver()
   {
@@ -38,7 +37,7 @@ public partial class HUD : CanvasLayer
   private void _OnStartButtonPressed()
   {
     GetNode<Button>("StartButton").Hide();
-    EmitSignal(SignalName.StartGanem);
+    EmitSignal(SignalName.StartGame);
   }
 
   private void _OnMessageTimerTimeout()

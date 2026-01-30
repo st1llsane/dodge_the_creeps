@@ -18,7 +18,6 @@ MobScene = ExtResource("2_lnu2h")
 [node name="Player" parent="." unique_id=234453498 instance=ExtResource("1_uwrxv")]
 
 [node name="StartTimer" type="Timer" parent="." unique_id=680021293]
-wait_time = 2.0
 one_shot = true
 
 [node name="ScoreTimer" type="Timer" parent="." unique_id=1130245518]
@@ -43,4 +42,4 @@ metadata/_edit_lock_ = true
 [connection signal="timeout" from="StartTimer" to="." method="_OnStartTimerTimeout"]
 [connection signal="timeout" from="ScoreTimer" to="." method="_OnScoreTimerTimeout"]
 [connection signal="timeout" from="MobContainer/MobTimer" to="." method="_OnMobTimerTimeout"]
-[connection signal="StartGanem" from="HUD" to="." method="_NewGame"]
+[connection signal="StartGame" from="HUD" to="." method="_NewGame"]
