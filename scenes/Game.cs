@@ -14,8 +14,6 @@ public partial class Game : Node
     startPosition.Position = GetViewport().GetVisibleRect().GetCenter();
 
     _mobSpawnLocation = GetNode<PathFollow2D>("MobContainer/MobPath/MobSpawnLocation");
-
-    _NewGame();
   }
 
   private void _NewGame()
@@ -27,6 +25,10 @@ public partial class Game : Node
     player.Start(position: startPosition.Position);
 
     GetNode<Timer>("StartTimer").Start();
+
+    var hud = GetNode<HUD>("HUD");
+    hud.UpdateScore(_score);
+    hud.ShowMessage("Get Ready!");
   }
 
   private void _OnStartTimerTimeout()
@@ -38,6 +40,7 @@ public partial class Game : Node
   private void _OnScoreTimerTimeout()
   {
     _score += 1;
+    GetNode<HUD>("HUD").UpdateScore(_score);
   }
 
   private void _OnMobTimerTimeout()
@@ -63,5 +66,7 @@ public partial class Game : Node
   {
     GetNode<Timer>("ScoreTimer").Stop();
     GetNode<Timer>("MobContainer/MobTimer").Stop();
+
+    GetNode<HUD>("HUD").ShowGameOver();
   }
 }

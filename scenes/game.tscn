@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bjjejca65cm8h" path="res://scenes/player.tscn" id="1_uwrxv"]
 [ext_resource type="Script" uid="uid://e5eb4vqsjv8a" path="res://scenes/Game.cs" id="1_yqjtg"]
 [ext_resource type="PackedScene" uid="uid://dypciqyghvl7h" path="res://scenes/mob.tscn" id="2_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://bpd50xdsn0qwv" path="res://scenes/hud.tscn" id="4_lbhrr"]
 
 [sub_resource type="Curve2D" id="Curve2D_yqjtg"]
 _data = {
@@ -36,7 +37,10 @@ metadata/_edit_lock_ = true
 
 [node name="MobSpawnLocation" type="PathFollow2D" parent="MobContainer/MobPath" unique_id=236776916]
 
+[node name="HUD" parent="." unique_id=1615823029 instance=ExtResource("4_lbhrr")]
+
 [connection signal="Hit" from="Player" to="." method="_GameOver" flags=6]
 [connection signal="timeout" from="StartTimer" to="." method="_OnStartTimerTimeout"]
 [connection signal="timeout" from="ScoreTimer" to="." method="_OnScoreTimerTimeout"]
 [connection signal="timeout" from="MobContainer/MobTimer" to="." method="_OnMobTimerTimeout"]
+[connection signal="StartGanem" from="HUD" to="." method="_NewGame"]
