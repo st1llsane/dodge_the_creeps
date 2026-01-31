@@ -16,6 +16,14 @@ public partial class Game : Node
     _mobSpawnLocation = GetNode<PathFollow2D>("MobContainer/MobPath/MobSpawnLocation");
   }
 
+  public override void _Process(double delta)
+  {
+    if (Input.IsActionJustPressed("close"))
+    {
+      GetTree().Quit();
+    }
+  }
+
   private void _NewGame()
   {
     _score = 0;
@@ -37,6 +45,7 @@ public partial class Game : Node
   {
     GetNode<Timer>("ScoreTimer").Start();
     GetNode<Timer>("MobContainer/MobTimer").Start();
+    GetNode<AudioStreamPlayer2D>("Music").Play();
   }
 
   private void _OnScoreTimerTimeout()
@@ -58,7 +67,7 @@ public partial class Game : Node
     direction += (float)GD.RandRange(-Mathf.Pi / 4, Mathf.Pi / 4);
     mob.Rotation = direction;
 
-    var velocity = new Vector2(GD.RandRange(150, 280), 0);
+    var velocity = new Vector2(GD.RandRange(150, 350), 0);
     mob.LinearVelocity = velocity.Rotated(direction);
 
     AddChild(mob);
@@ -70,5 +79,8 @@ public partial class Game : Node
     GetNode<Timer>("MobContainer/MobTimer").Stop();
 
     GetNode<HUD>("HUD").ShowGameOver();
+
+    GetNode<AudioStreamPlayer2D>("Music").Stop();
+    GetNode<AudioStreamPlayer2D>("DeathSound").Play();
   }
 }

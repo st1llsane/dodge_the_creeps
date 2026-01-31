@@ -3,11 +3,11 @@ using System;
 
 public partial class Player : Area2D
 {
-  [Export]
-  public int Speed { get; set; } = 400;
-
   [Signal]
   public delegate void HitEventHandler();
+
+  [Export]
+  public int Speed { get; set; } = 400;
 
   public Vector2 screenSize;
   private AnimatedSprite2D _playerSprite;
